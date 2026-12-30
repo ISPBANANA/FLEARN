@@ -1,6 +1,9 @@
 services:
   # Webhook Service for Auto-Deployment
   webhook-service:
+    # Only starts if you ask for it: docker compose --profile webhook up -d
+    # The server manager updates FLEARN after a push itself, and it refuses the Docker socket.
+    profiles: [webhook]
     build:
       context: ./webhook-service
       dockerfile: Dockerfile
